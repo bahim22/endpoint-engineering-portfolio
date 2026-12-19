@@ -1,5 +1,12 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import StatusPill from "@components/StatusPill.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  baseUrl?: string;
+}
+
 const { project, baseUrl = "/" } = Astro.props;
 ---
 <article class="project-card">
