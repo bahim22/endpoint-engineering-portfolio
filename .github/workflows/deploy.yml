@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'refs/heads/dev' || github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
