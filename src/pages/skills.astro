@@ -1,0 +1,22 @@
+---
+import SiteLayout from "@layouts/SiteLayout.astro";
+const skillGroups = [
+  { title: "Windows endpoint engineering", skills: ["Windows 11", "Active Directory", "Group Policy", "Configuration Manager / SCCM", "Application packaging", "Printer deployment", "Patch management"] },
+  { title: "Cloud endpoint management", skills: ["Microsoft Intune", "Microsoft Entra ID", "Co-management", "Windows Autopilot", "Win32 application deployment", "Microsoft Graph"] },
+  { title: "Automation and quality", skills: ["PowerShell 7", "Pester", "PSScriptAnalyzer", "Git", "GitHub Actions", "Structured logging", "REST APIs"] },
+  { title: "Virtual desktop and support", skills: ["Citrix concepts", "VDI troubleshooting", "Impact / urgency triage", "Runbooks", "Knowledge engineering", "Escalation handoffs"] },
+  { title: "Security and Linux", skills: ["Vulnerability prioritization", "CISA KEV", "EPSS context", "Ubuntu Server", "Bash", "Python", "Defensive security reporting"] },
+];
+---
+<SiteLayout title="Skills" description="Technical skills and the project evidence used to demonstrate them.">
+  <section class="page-hero shell">
+    <p class="eyebrow eyebrow-accent">Skills map</p>
+    <h1>Capabilities tied to <span>evidence.</span></h1>
+    <p>This is a development roadmap, not a claim that every listed technology has been operated in production. Project status and case-study evidence show what has actually been exercised.</p>
+  </section>
+  <section class="section shell skill-grid">
+    {skillGroups.map((group, index) => (
+      <article class="skill-card"><div class="skill-card-top"><span>0{index + 1}</span><h2>{group.title}</h2></div><ul>{group.skills.map((skill) => <li>{skill}</li>)}</ul></article>
+    ))}
+  </section>
+</SiteLayout>

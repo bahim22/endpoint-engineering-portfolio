@@ -1,0 +1,10 @@
+---
+const { status } = Astro.props;
+const labels = {
+  planned: "Planned",
+  "design-only": "Design only",
+  simulated: "Simulated",
+  "live-lab": "Live lab",
+};
+---
+<span class={`status-pill status-${status}`}>{labels[status] ?? "Status not set"}</span>

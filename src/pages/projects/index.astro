@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "@layouts/SiteLayout.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+const projects = await getCollection("projects");
+const order = { core: 0, complementary: 1, stretch: 2 };
+projects.sort((a, b) => order[a.data.priority] - order[b.data.priority] || a.data.title.localeCompare(b.data.title));
+const baseUrl = import.meta.env.BASE_URL;
+---
+<SiteLayout title="Projects" description="Endpoint engineering project catalogue with clear status and reproducibility labels.">
+  <section class="page-hero shell">
+    <p class="eyebrow eyebrow-accent">Project catalogue</p>
+    <h1>Proof of work, <span>not a tool list.</span></h1>
+    <p>Each project describes the problem, engineering decisions, test evidence, and operational handoff. The status label distinguishes planned work from a verified lab implementation.</p>
+  </section>
+  <section class="section shell">
+    <div class="project-grid project-grid-wide">
+      {projects.map((project) => <ProjectCard project={project} baseUrl={baseUrl} />)}
+    </div>
+  </section>
+</SiteLayout>

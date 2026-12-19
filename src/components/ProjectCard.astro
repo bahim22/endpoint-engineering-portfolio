@@ -1,0 +1,16 @@
+---
+import StatusPill from "@components/StatusPill.astro";
+const { project, baseUrl = "/" } = Astro.props;
+---
+<article class="project-card">
+  <div class="card-topline">
+    <p class="eyebrow">{project.data.priority} track</p>
+    <StatusPill status={project.data.status} />
+  </div>
+  <h3><a href={`${baseUrl}projects/${project.id}/`}>{project.data.title}</a></h3>
+  <p class="card-summary">{project.data.summary}</p>
+  <ul class="tag-list" aria-label="Project technologies">
+    {project.data.technologies.slice(0, 4).map((tech) => <li>{tech}</li>)}
+  </ul>
+  <a class="text-link" href={`${baseUrl}projects/${project.id}/`}>Explore project <span aria-hidden="true">→</span></a>
+</article>
